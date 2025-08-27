@@ -36,6 +36,8 @@
       }
 
       let storedData = JSON.parse(localStorage.getItem("userData")); 
+      localStorage.setItem("isLoggedIn", true);
+
 
       if (!storedData) {
         alert(" No registered user found!");

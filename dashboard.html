@@ -9,7 +9,7 @@
 <body class="bg-sky-100 min-h-screen flex flex-col">
 
  
-  <div class="flex justify-between items-center p-4 bg-blue-600 text-white shadow flex-wrap">
+  <div class="flex justify-between items-center p-4 bg-sky-600 text-white shadow flex-wrap">
     <h1 id="welcomeMsg" class="text-lg md:text-xl font-semibold mb-2 md:mb-0"></h1>
     <button id="logoutBtn" class="bg-red-500 px-3 py-2 rounded hover:bg-red-600 text-sm md:text-base">
       Logout
@@ -49,15 +49,20 @@
     const userData = JSON.parse(localStorage.getItem("userData"));
     if (userData && userData.firstname) {
       document.getElementById("welcomeMsg").textContent = `Welcome, ${userData.firstname}!`;
-    } else {
-      alert("Please login first!");
-      window.location.href = "login.html";
+    } 
+    else {
+      if (!localStorage.getItem("isLoggedIn"))
+       {
+          alert("Please login first!");
+          window.location.href = "login.html";
+      }
     }
+     
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem("userData");
-      window.location.href = "login.html";
-    });
+  localStorage.removeItem("isLoggedIn");
+  window.location.href = "login.html";
+});
 
 
     const empForm = document.getElementById("empForm");
