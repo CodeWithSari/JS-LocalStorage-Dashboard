@@ -8,43 +8,44 @@
 </head>
 <body class="bg-sky-100 min-h-screen flex flex-col">
 
-  <!-- Top Bar -->
-  <div class="flex justify-between items-center p-4 bg-blue-600 text-white shadow">
-    <h1 id="welcomeMsg" class="text-xl font-semibold"></h1>
-    <button id="logoutBtn" class="bg-red-500 px-4 py-2 rounded hover:bg-red-600">Logout</button>
+ 
+  <div class="flex justify-between items-center p-4 bg-blue-600 text-white shadow flex-wrap">
+    <h1 id="welcomeMsg" class="text-lg md:text-xl font-semibold mb-2 md:mb-0"></h1>
+    <button id="logoutBtn" class="bg-red-500 px-3 py-2 rounded hover:bg-red-600 text-sm md:text-base">
+      Logout
+    </button>
   </div>
 
-  <!-- Main Content -->
-  <div class="flex flex-1 p-8 gap-8">
+ 
+  <div class="flex flex-col md:flex-row flex-1 p-4 md:p-8 gap-4 md:gap-8">
     
-    <!-- Employee Form -->
-    <div class="w-1/2 bg-white p-6 rounded shadow">
-      <h2 class="text-lg font-bold mb-4">Add Employee</h2>
+  
+    <div class="w-full md:w-1/2 bg-white p-4 md:p-6 rounded shadow">
+      <h2 class="text-base md:text-lg font-bold mb-4">Add Employee</h2>
       <form id="empForm" class="space-y-3">
-        <input type="text" id="empid" placeholder="Employee ID" class="w-full border rounded p-2">
-        <input type="text" id="name" placeholder="Name" class="w-full border rounded p-2">
-        <input type="text" id="designation" placeholder="Designation" class="w-full border rounded p-2">
-        <input type="text" id="location" placeholder="Location" class="w-full border rounded p-2">
-        <input type="number" id="experience" placeholder="Experience (Years)" class="w-full border rounded p-2">
-        <input type="text" id="salary" placeholder="salary" class="w-full border rounded p-2">
-        <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Save</button>
+        <input type="text" id="empid" placeholder="Employee ID" class="w-full border rounded p-2 text-sm md:text-base">
+        <input type="text" id="name" placeholder="Name" class="w-full border rounded p-2 text-sm md:text-base">
+        <input type="text" id="designation" placeholder="Designation" class="w-full border rounded p-2 text-sm md:text-base">
+        <input type="text" id="location" placeholder="Location" class="w-full border rounded p-2 text-sm md:text-base">
+        <input type="number" id="experience" placeholder="Experience (Years)" class="w-full border rounded p-2 text-sm md:text-base">
+        <input type="text" id="salary" placeholder="Salary" class="w-full border rounded p-2 text-sm md:text-base">
+        <button type="submit" class="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600 text-sm md:text-base">Save</button>
       </form>
     </div>
 
-    <!-- Employee Search -->
-    <div class="w-1/2 bg-white p-6 rounded shadow">
-      <h2 class="text-lg font-bold mb-4">Search Employee</h2>
-      <div class="flex gap-2 mb-4">
-        <input type="text" id="searchEmpid" placeholder="Enter Employee ID" class="flex-1 border rounded p-2">
-        <button id="searchBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Search</button>
+
+    <div class="w-full md:w-1/2 bg-white p-4 md:p-6 rounded shadow">
+      <h2 class="text-base md:text-lg font-bold mb-4">Search Employee</h2>
+      <div class="flex flex-col sm:flex-row gap-2 mb-4">
+        <input type="text" id="searchEmpid" placeholder="Enter Employee ID" class="flex-1 border rounded p-2 text-sm md:text-base">
+        <button id="searchBtn" class="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600 text-sm md:text-base">Search</button>
       </div>
-      <div id="searchResult" class="mt-4 text-gray-700"></div>
+      <div id="searchResult" class="mt-4 text-gray-700 text-sm md:text-base"></div>
     </div>
 
   </div>
 
   <script>
- 
     const userData = JSON.parse(localStorage.getItem("userData"));
     if (userData && userData.firstname) {
       document.getElementById("welcomeMsg").textContent = `Welcome, ${userData.firstname}!`;
@@ -53,13 +54,12 @@
       window.location.href = "login.html";
     }
 
-   
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem("userData");
       window.location.href = "login.html";
     });
 
-    // --- Employee Form Save ---
+
     const empForm = document.getElementById("empForm");
     empForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -76,25 +76,21 @@
         return;
       }
 
-      // Get existing employees or empty array
       const employees = JSON.parse(localStorage.getItem("employees")) || [];
-
-      // Check if empid already exists
       const exists = employees.find(emp => emp.empid === empid);
       if (exists) {
         alert("Employee ID already exists!");
         return;
       }
 
-      // Add employee
-      employees.push({ empid, name, designation, location, experience ,salary});
+      employees.push({ empid, name, designation, location, experience, salary });
       localStorage.setItem("employees", JSON.stringify(employees));
 
       alert("Employee details saved!");
       empForm.reset();
     });
 
-    // --- Employee Search ---
+    
     document.getElementById("searchBtn").addEventListener("click", () => {
       const searchId = document.getElementById("searchEmpid").value.trim();
       const employees = JSON.parse(localStorage.getItem("employees")) || [];
